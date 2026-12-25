@@ -1,0 +1,20 @@
+name: Frontend tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/windows/package-lock.json
+      - run: npm ci
+        working-directory: apps/windows
+      - run: npm run build
+        working-directory: apps/windows

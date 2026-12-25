@@ -1,0 +1,6 @@
+[workspace]
+members = [
+  "crates/globalnet-core",
+  "apps/windows/src-tauri"
+]
+resolver = "2"
